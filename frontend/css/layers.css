@@ -1,0 +1,25 @@
+/* --- frontend/css/layers.css --- */
+:root {
+    /* Базовые окна */
+    --layer-inspector: 10;
+    --layer-animator: 20;
+    
+    /* Выпадающие меню */
+    --layer-dropdown: 50;
+    --layer-sub-panel: 99;
+    
+    /* Перекрывающие экраны */
+    --layer-home: 100;
+    --layer-modal: 150; /* Модалки кузницы всегда выше Home */
+    --layer-dropzone: 200;
+    
+    /* Критические ошибки */
+    --layer-error: 300;
+    
+    /* Тулбары (всегда на самом верху) */
+    --layer-toolbar-sub: 900;
+    --layer-toolbar: 1000;
+    
+    --layer-toast: 9000;
+    --layer-tooltips: 9999;
+}

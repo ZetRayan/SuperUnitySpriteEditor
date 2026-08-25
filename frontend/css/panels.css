@@ -1,0 +1,217 @@
+/* --- frontend/css/panels.css --- */
+/* ==========================================
+   ПАНЕЛИ (ИНСПЕКТОР, СЛАЙСЕР, АНИМАТОР, МОДАЛКИ)
+   ========================================== */
+
+/* --- Общие стили для панелей --- */
+.inspector-header { 
+    background-color: #333; 
+    padding: 6px 12px; 
+    font-weight: bold; 
+    font-size: 12px; 
+    border-bottom: 1px solid #111; 
+    color: #eee; 
+    user-select: none; 
+}
+
+.inspector-body { 
+    padding: 12px; 
+    font-size: 12px; 
+}
+
+/* Базовый стиль выпадающих меню (Слайсер и Сетка) */
+.slice-panel {
+    position: absolute; 
+    top: calc(100% + 5px); 
+    right: 0; 
+    width: 260px;
+    background-color: #252526; 
+    border: 1px solid #111; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    border-radius: 4px; 
+    padding: 14px; 
+    font-size: 12px;
+    z-index: var(--layer-dropdown); 
+}
+
+.panel-divider { 
+    border: 0; 
+    border-top: 1px solid #3e3e3e; 
+    margin: 10px 0; 
+}
+
+.panel-footer-right { 
+    text-align: right; 
+    margin-top: 10px; 
+}
+
+/* --- Строки свойств в инспекторе/слайсере --- */
+.prop-section { 
+    margin-top: 15px; 
+    margin-bottom: 8px; 
+    font-weight: bold; 
+    color: #ccc; 
+    border-bottom: 1px solid #444; 
+    padding-bottom: 3px; 
+}
+
+.prop-row { 
+    display: flex; 
+    align-items: center; 
+    margin-bottom: 6px; 
+    gap: 8px; 
+}
+
+.prop-row label { 
+    width: auto; 
+    color: #999; 
+}
+
+.prop-row input[type="number"], 
+.prop-row input[type="text"] { 
+    flex: 1; 
+    width: 100%; 
+}
+
+/* --- Конкретные панели --- */
+#inspector {
+    position: absolute; 
+    top: 15px; 
+    right: 15px; 
+    width: 260px; 
+    max-height: calc(100% - 30px);
+    background-color: #252526; 
+    border: 1px solid #000; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    border-radius: 4px; 
+    display: flex; 
+    flex-direction: column;
+    z-index: var(--layer-inspector); 
+}
+
+#animator-panel {
+    position: absolute; 
+    top: 15px; 
+    left: 15px; 
+    width: 240px; 
+    background-color: #252526;
+    border: 1px solid #000; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6); 
+    border-radius: 4px;
+    display: flex; 
+    flex-direction: column;
+    z-index: var(--layer-animator); 
+}
+
+/* --- Специфика для меню сетки (расширение .slice-panel) --- */
+.grid-settings-panel {
+    width: 160px; 
+    background: #2d2d2d; 
+}
+
+.grid-settings-panel .prop-row {
+    margin-bottom: 10px;
+}
+
+.grid-settings-panel .prop-row:last-child {
+    margin-bottom: 0;
+}
+
+.grid-settings-panel label {
+    font-size: 11px;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- Слайсер специфика --- */
+.slice-grid-row { 
+    display: flex; 
+    align-items: center; 
+    margin-bottom: 6px; 
+    background: #1e1e1e; 
+    padding: 4px; 
+    border-radius: 3px; 
+}
+
+.slice-grid-row .main-lbl { width: 80px; color: #aaa; }
+.slice-grid-row .input-grp { display: flex; align-items: center; margin-left: 8px; }
+.slice-grid-row .input-grp span { color: #555; margin-right: 4px; }
+.slice-grid-row .input-grp input { width: 45px; }
+
+/* --- Аниматор специфика --- */
+.anim-canvas-wrap { 
+    background: #111; 
+    border: 1px solid #333; 
+    margin-bottom: 5px; 
+    display: inline-block; 
+}
+
+.anim-name-lbl { 
+    color: #9cdcfe; 
+    font-weight: bold; 
+    font-size: 13px; 
+    margin-bottom: 8px; 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+}
+
+.anim-controls { display: flex; justify-content: center; gap: 5px; margin-bottom: 10px; }
+.anim-props-grid { display: grid; gap: 10px; margin-bottom: 6px; }
+.frame-counter { color:#dcdcaa; flex:1; text-align:center; }
+
+/* --- Оверлеи и модалки --- */
+#drop-zone {
+    position: absolute; 
+    top: 0; left: 0; right: 0; bottom: 0; 
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    border: 4px dashed #555; 
+    box-sizing: border-box;
+    z-index: var(--layer-dropzone); 
+}
+
+.drop-msg { 
+    color: #fff; 
+    font-size: 32px; 
+    font-weight: bold; 
+    pointer-events: none; 
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5); 
+}
+
+#error-msg {
+    position: absolute; 
+    top: 20px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    background-color: #a31515; 
+    color: white;
+    padding: 10px 20px; 
+    border-radius: 4px; 
+    font-weight: bold; 
+    display: none; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    z-index: var(--layer-error); 
+}
+
+.modal-panel {
+    position: absolute; 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+    background: #1e1e1e; 
+    border: 1px solid #555;
+    padding: 20px; 
+    text-align: center; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.9); 
+    border-radius: 4px;
+    z-index: var(--layer-modal); 
+}
+
+.modal-title { color: #dcdcaa; font-size: 16px; margin-bottom: 10px; font-weight: bold; }
+.modal-sub { color: #aaa; font-size: 13px; margin-bottom: 20px; }
+.modal-btn { padding: 6px 20px; font-size: 14px; }
+.modal-actions { display: flex; justify-content: center; gap: 10px; }

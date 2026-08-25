@@ -1,0 +1,28 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# PyInstaller
+build/
+dist/
+*.spec.bak
+
+# Runtime data (user-specific, generated at runtime)
+data/CRASH_LOG.txt
+data/recents.json
+data/session.json
+data/prefs.json
+
+# IDE
+.vscode/
+.idea/
+
+# Archives
+*.7z
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db

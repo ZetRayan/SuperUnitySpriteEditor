@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Super Unity Sprite Editor</title>
+    <link rel="stylesheet" href="css/layers.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/controls.css">
+    <link rel="stylesheet" href="css/panels.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/toast.css">
+</head>
+<body class="is-home">
+
+    <div id="loader-overlay" style="opacity: 100%;">
+        <div class="spinner"></div>
+    </div>
+
+    <input type="file" id="web-file-input" multiple accept=".png,.jpg,.jpeg,.meta,.gif" style="display: none;">
+
+    <div class="toolbar">
+        <div class="toolbar-left">
+            <button id="btn-home" class="btn-action btn-blue btn-icon tt-left" data-t-title="ui.tips.home" title="Home Screen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            </button>
+            <button id="btn-open" class="btn-action btn-blue btn-bold" data-t="ui.btnOpen" data-t-title="ui.tips.open" title="Open Image Files">Open</button>
+            <span id="ui-zoom" class="hidden"></span> 
+        </div>
+
+        <div class="toolbar-right">
+            <div class="dropdown-wrapper">
+                <button id="btn-edit-main" class="btn-action btn-dark os-only" data-t="ui.btnEdit" data-t-title="ui.tips.edit" title="Left Click: Edit | Right Click: Settings">Edit</button>
+                
+                <div id="edit-dropdown" class="slice-panel hidden" style="width: 220px; padding: 12px; top: calc(100% + 5px); right: 0;">
+                    <div class="prop-row row-between-mb8">
+                        <label style="width: 100%; color: #eee; font-weight: bold;" data-t="ui.lblDefaultEditor">Default Editor</label>
+                    </div>
+                    <div class="prop-row" style="margin-bottom: 10px;">
+                        <div id="editor-path-label" style="font-size: 10px; color: #888; word-break: break-all; background: #1a1a1a; padding: 4px; border: 1px solid #333; border-radius: 2px; width: 100%; min-height: 14px;">OS Default</div>
+                    </div>
+                    <div class="cols-2" style="margin-bottom: 10px;">
+                        <button id="btn-browse-editor" class="btn-action btn-dark" style="width: 100%;" data-t="ui.btnBrowse" data-t-title="ui.tips.browse" title="Browse for executable">Browse...</button>
+                        <button id="btn-clear-editor" class="btn-action btn-danger" style="width: 100%;" data-t="ui.btnReset" data-t-title="ui.tips.reset" title="Reset to OS default">Reset</button>
+                    </div>
+                    <hr class="panel-divider">
+                    <button id="btn-open-with" class="btn-action btn-dark" style="width: 100%;" data-t="ui.btnOpenWith" data-t-title="ui.tips.openWith" title="Open using OS dialog">Open with OS Menu (Once)</button>
+                </div>
+            </div>
+
+            <button id="btn-revert" class="btn-action btn-danger" data-t="ui.btnRevert" data-t-title="ui.tips.revert" title="Revert to initial state">Revert</button>
+            <button id="btn-refresh" class="btn-action btn-warning os-only" data-t="ui.btnRefresh" data-t-title="ui.tips.refresh" title="Pull data from disk">Refresh</button>
+            <button id="btn-save" class="btn-action btn-success" data-t="ui.btnSave" data-t-title="ui.tips.save" title="Save to .meta">Save</button>
+            <button id="btn-send-anim" class="btn-action btn-purple" data-t="ui.btnToAnimator" data-t-title="ui.tips.toAnimator" title="Send selected frames to Animator">To Animator</button>
+
+            <div class="dropdown-wrapper">
+                <button id="btn-slice-menu" class="btn-action btn-dark" data-t-title="ui.tips.slice" title="Open Slicer Menu">
+                    <span data-t="ui.btnSlice">Slice</span> <span style="font-size: 9px; opacity: 0.8;">▼</span>
+                </button>
+                <div id="slice-dropdown" class="slice-panel hidden">                    
+                    <div class="prop-row">
+                        <label class="lbl-50" data-t="ui.lblType">Type</label>
+                        <select id="slice-type" class="select-full">
+                            <option value="automatic" data-t="ui.optAuto">Automatic</option>
+                            <option value="grid_size" data-t="ui.optGridSize">Grid By Cell Size</option>
+                            <option value="grid_count" data-t="ui.optGridCount">Grid By Cell Count</option>
+                        </select>
+                    </div>
+
+                    <div id="slice-grid-size-panel" class="hidden">
+                        <div class="slice-grid-row">
+                            <div class="main-lbl" data-t="ui.lblPixelSize">Pixel Size</div>
+                            <div class="input-grp"><span>X</span><input type="number" step="1" value="64" id="sz-px"></div>
+                            <div class="input-grp"><span>Y</span><input type="number" step="1" value="64" id="sz-py"></div>
+                        </div>
+                        <div class="slice-grid-row">
+                            <div class="main-lbl" data-t="ui.lblOffset">Offset</div>
+                            <div class="input-grp"><span>X</span><input type="number" step="1" value="0" id="sz-ox"></div>
+                            <div class="input-grp"><span>Y</span><input type="number" step="1" value="0" id="sz-oy"></div>
+                        </div>
+                        <div class="slice-grid-row">
+                            <div class="main-lbl" data-t="ui.lblPadding">Padding</div>
+                            <div class="input-grp"><span>X</span><input type="number" step="1" value="0" id="sz-pdx"></div>
+                            <div class="input-grp"><span>Y</span><input type="number" step="1" value="0" id="sz-pdy"></div>
+                        </div>
+                    </div>
+
+                    <div id="slice-grid-count-panel" class="hidden">
+                        <div class="slice-grid-row">
+                            <div class="main-lbl" data-t="ui.lblColRow">Column & Row</div>
+                            <div class="input-grp"><span>C</span><input type="number" step="1" value="1" id="ct-c"></div>
+                            <div class="input-grp"><span>R</span><input type="number" step="1" value="1" id="ct-r"></div>
+                        </div>
+                        <div class="slice-grid-row">
+                            <div class="main-lbl" data-t="ui.lblOffset">Offset</div>
+                            <div class="input-grp"><span>X</span><input type="number" step="1" value="0" id="ct-ox"></div>
+                            <div class="input-grp"><span>Y</span><input type="number" step="1" value="0" id="ct-oy"></div>
+                        </div>
+                        <div class="slice-grid-row">
+                            <div class="main-lbl" data-t="ui.lblPadding">Padding</div>
+                            <div class="input-grp"><span>X</span><input type="number" step="1" value="0" id="ct-pdx"></div>
+                            <div class="input-grp"><span>Y</span><input type="number" step="1" value="0" id="ct-pdy"></div>
+                        </div>
+                    </div>
+
+                    <div class="slice-grid-row hidden" id="slice-keep-empty-panel">
+                        <div class="main-lbl lbl-auto-right" data-t="ui.lblKeepEmpty">Keep Empty Rects</div>
+                        <input type="checkbox" id="slice-keep-empty">
+                    </div>
+                    
+                    <div class="prop-row">
+                        <label class="lbl-50" data-t="ui.lblPivot">Pivot</label>
+                        <select id="slice-pivot" class="select-full">
+                            <option value="0" data-t="ui.optCenter">Center</option>
+                            <option value="1" data-t="ui.optTopLeft">Top Left</option>
+                            <option value="2" data-t="ui.optTopCenter">Top Center</option>
+                            <option value="3" data-t="ui.optTopRight">Top Right</option>
+                            <option value="4" data-t="ui.optLeftCenter">Left Center</option>
+                            <option value="5" data-t="ui.optRightCenter">Right Center</option>
+                            <option value="6" data-t="ui.optBottomLeft">Bottom Left</option>
+                            <option value="7" data-t="ui.optBottomCenter">Bottom Center</option>
+                            <option value="8" data-t="ui.optBottomRight">Bottom Right</option>
+                            <option value="9" data-t="ui.optCustom">Custom</option>
+                        </select>
+                    </div>
+                    
+                    <div id="slice-custom-pivot" class="hidden">
+                        <div class="prop-row row-end-mb4">
+                            <button id="slice-btn-pivot-unit" class="btn-action btn-blue btn-bold btn-small-pad" data-t="ui.lblNormalized" data-t-title="ui.tips.pivotUnit" title="Toggle Pivot Unit">Normalized</button>
+                        </div>
+                        <div class="prop-row cols-2">
+                            <div><label>X</label><input type="number" step="0.1" value="0.5" id="slice-px"></div>
+                            <div><label>Y</label><input type="number" step="0.1" value="0.5" id="slice-py"></div>
+                        </div>
+                    </div>
+
+                    <div class="prop-row">
+                        <label class="lbl-50" data-t="ui.lblMethod">Method</label>
+                        <select id="slice-method" class="select-full">
+                            <option value="delete" data-t="ui.optDelete">Delete Existing</option>
+                            <option value="safe" data-t="ui.optSafe">Safe</option>
+                        </select>
+                    </div>
+                    
+                    <div class="panel-footer-right">
+                        <button id="btn-execute-slice" class="btn-action btn-large-pad" data-t="ui.btnExecuteSlice" data-t-title="ui.tips.executeSlice" title="Execute Slicing">Slice</button>
+                    </div>
+                </div>
+            </div>
+            <div id="ui-status" class="status-bar"><span data-t="ui.lblSprites">Sprites</span>: <span id="ui-count">0</span></div>
+        </div>
+    </div>
+
+    <div class="toolbar-sub">
+        <div class="tool-group">
+            <button id="btn-toggle-alpha" class="btn-tool tt-left" data-t-title="ui.tips.alpha" title="Show Alpha Channel">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"></path></svg>
+            </button>
+            <button id="btn-toggle-labels" class="btn-tool active  tt-left" data-t="ui.lblLabels" data-t-title="ui.tips.labels" title="Toggle Slice Labels">Labels</button>
+            <button id="btn-toggle-order" class="btn-tool" data-t="ui.lblOrder" data-t-title="ui.tips.order" title="Toggle Slice Order Indices">Order</button>
+        </div>
+        
+        <div class="tool-group group-grid">
+            <input type="number" id="ui-grid-x" value="1" step="1" class="input-tool">
+            <input type="number" id="ui-grid-y" value="1" step="1" class="input-tool">
+
+            <div class="grid-controls">
+                <button id="btn-toggle-snap" class="btn-tool snap-left" data-t="ui.lblSnap" data-t-title="ui.tips.snap" title="Toggle Grid Snapping">Snap</button>
+                <button id="btn-grid-settings" class="btn-tool settings-right" data-t-title="ui.tips.gridSettings" title="Open Grid Settings">⚙</button>
+            </div>
+            
+            <div id="grid-dropdown" class="slice-panel grid-settings-panel hidden">
+                <div class="prop-row row-between">
+                    <label style="color: #eee; font-weight: bold; text-transform: none;" data-t="ui.lblEnableView" data-t-title="ui.tips.gridShow">Show Grid</label>
+                    <input type="checkbox" id="grid-show-toggle" class="check-small" data-t-title="ui.tips.gridShow">
+                </div>
+                
+                <hr class="panel-divider">
+                
+                <div class="prop-row cols-2">
+                    <div>
+                        <label class="lbl-block-mb3" data-t="ui.lblColor" data-t-title="ui.tips.gridColor">Color</label>
+                        <input type="color" id="grid-color" class="input-color-grid" value="#ffffff" data-t-title="ui.tips.gridColor">
+                    </div>
+                    <div>
+                        <label class="lbl-block-mb3" data-t="ui.lblWidth" data-t-title="ui.tips.gridWidth">Width</label>
+                        <input type="number" id="grid-thickness" step="0.5" value="1" min="0.1" data-t-title="ui.tips.gridWidth">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tool-group" style="margin-left: auto; display: flex; gap: 4px;">
+            <button id="btn-toggle-create" class="btn-tool active" data-t="ui.btnAdd" data-t-title="ui.tips.add" title="Allow Slice Creation">Add</button>
+            <button id="btn-toggle-names"  class="btn-tool" data-t="ui.btnLockNames" data-t-title="ui.tips.lockNames" title="Lock Change names">🔒Name</button>
+            <button id="btn-toggle-rects"  class="btn-tool" data-t="ui.btnLockRects" data-t-title="ui.tips.lockRects" title="Lock Rect Selection & Movement">🔒Rect</button>
+            <button id="btn-toggle-borders"class="btn-tool tt-right" data-t="ui.btnLockBorders" data-t-title="ui.tips.lockBorders" title="Lock Border Editing">🔒Borders</button>
+            <button id="btn-toggle-pivots" class="btn-tool tt-right" data-t="ui.btnLockPivots" data-t-title="ui.tips.lockPivots" title="Lock Pivot Editing">🔒Pivots</button>
+        </div>
+    </div>
+
+    <div id="tabs-bar" class="tabs-bar hidden"></div>
+
+    <div class="main-content">
+            
+        <div id="home-screen" class="home-screen">
+            <div class="home-left os-only-h">                
+                <div class="home-recents">
+                    <h3 class="recent-title" data-t="ui.homeRecentFiles">Recent Files</h3>
+                    <ul id="home-recent-list" class="home-recent-list"></ul>
+                </div>
+            </div>
+            <div class="home-right">
+                <div class="home-shortcuts-subtle">
+                    <div class="shortcut-subtle-title" data-t="ui.homeShortcutsTitle">Shortcuts</div>
+                    <div class="shortcut-subtle-item">
+                        <span class="shortcut-subtle-keys">Space + Drag / RMB</span>
+                        <span class="shortcut-subtle-desc" data-t="ui.scPan">Pan Canvas</span>
+                    </div>
+                    <div class="shortcut-subtle-item">
+                        <span class="shortcut-subtle-keys">Wheel</span>
+                        <span class="shortcut-subtle-desc" data-t="ui.scZoom">Zoom View</span>
+                    </div>
+                    <div class="shortcut-subtle-item">
+                        <span class="shortcut-subtle-keys">LMB</span>
+                        <span class="shortcut-subtle-desc" data-t="ui.scSelect">Select / Move / Resize</span>
+                    </div>
+                    <div class="shortcut-subtle-item">
+                        <span class="shortcut-subtle-keys">Shift + LMB</span>
+                        <span class="shortcut-subtle-desc" data-t="ui.scMultiSelect">Multi-Select</span>
+                    </div>
+                    <div class="shortcut-subtle-item">
+                        <span class="shortcut-subtle-keys">Ctrl + A</span>
+                        <span class="shortcut-subtle-desc" data-t="ui.scSelectAll">Select All</span>
+                    </div>
+                    <div class="shortcut-subtle-item">
+                        <span class="shortcut-subtle-keys">Del / Backspace</span>
+                        <span class="shortcut-subtle-desc" data-t="ui.scDelete">Delete Selected</span>
+                    </div>
+                    <div class="shortcut-subtle-item">
+                        <span class="shortcut-subtle-keys">Ctrl + Drag</span>
+                        <span class="shortcut-subtle-desc" data-t="ui.scForceDraw">Force Draw / 9-Slice</span>
+                    </div>
+                    <div class="shortcut-subtle-item">
+                        <span class="shortcut-subtle-keys">Ctrl + S</span>
+                        <span class="shortcut-subtle-desc" data-t="ui.scSave">Save Meta File</span>
+                    </div>
+                    <div class="shortcut-subtle-item">
+                        <span class="shortcut-subtle-keys">Ctrl + Z</span>
+                        <span class="shortcut-subtle-desc" data-t="ui.scUndo">Undo</span>
+                    </div>
+                    <div class="shortcut-subtle-item">
+                        <span class="shortcut-subtle-keys">Ctrl + Shift + Z</span>
+                        <span class="shortcut-subtle-desc" data-t="ui.scRedo">Redo</span>
+                    </div>
+                </div>
+
+                <div class="lang-switcher home-lang">
+                    <button class="lang-btn active" data-lang="en" title="English">🇬🇧</button>
+                    <button class="lang-btn" data-lang="ru" title="Русский">🇷🇺</button>
+                </div>
+                <h1 class="home-title" data-t="ui.appTitle">Super Unity Sprite Editor</h1>
+                <div class="home-buttons">
+                    <button id="btn-home-open" class="btn-action btn-blue" data-t="ui.homeOpenSprites" data-t-title="ui.tips.homeOpen" title="Open Sprite Files">Open Sprites</button>
+                    <button id="btn-home-recover" class="btn-action btn-purple hidden os-only" data-t="ui.homeRecoverSession" data-t-title="ui.tips.homeRecover" title="Recover Previous Session">Recover Session</button>
+                    <button id="btn-load-demo" class="btn-action btn-blue web-only">Demo Sprite</button>
+                
+                </div>
+                <p class="home-hint" data-t="ui.homeHint">Drop PNG files here to start working</p>
+                <div id="web-promo-block" class="web-only" style="margin-top: 0px; text-align: center; font-family: sans-serif;">
+                    <p>This is a demo version only and is not meant for full-scale work.</p>
+                    <div style="margin-top: 5px; padding-top: 20px; border-top: 1px dashed #444;">
+                        <a href="https://zetrayan.ru/SuperUnitySpriteEditor/SuperUnitySpriteEditor.7z" target="_blank" 
+                        style="display: inline-block; background: #00ba73; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; transition: 0.2s;">
+                            Download Full Desktop Version
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="viewport">
+            <canvas id="main-canvas"></canvas>
+            
+            <div id="second-loader-overlay" class="hidden">
+                <div class="spinner"></div>
+            </div>
+            
+            <div id="drop-zone" class="hidden">
+                <div class="drop-msg" data-t="ui.dropMsg">Drop files here</div>
+            </div>
+
+            <div id="forge-panel" class="modal-panel hidden">
+                <div class="modal-title" data-t="ui.forgeTitle">Meta file not found</div>
+                <div class="modal-sub" data-t="ui.forgeSub">Create a new valid .meta file for this texture?</div>
+                <div class="modal-actions">
+                    <button id="btn-forge-confirm" class="btn-action btn-success modal-btn" data-t="ui.btnForgeDo" data-t-title="ui.tips.forgeDo" title="Create a new .meta file">Forge .meta</button>
+                    <button id="btn-forge-cancel" class="btn-action btn-danger modal-btn" data-t="ui.btnCancel" data-t-title="ui.tips.forgeCancel" title="Cancel forging">Cancel</button>
+                </div>
+            </div>
+
+            <div id="animator-panel" class="hidden">
+                <div class="inspector-header header-between">
+                    <span data-t="ui.animTitle">Animator Preview</span>
+                    <span id="anim-close" class="close-icon" data-t-title="ui.tips.animClose" title="Close">×</span>
+                </div>
+                <div class="inspector-body body-center">
+                    <div class="anim-canvas-wrap">
+                        <canvas id="anim-canvas" width="200" height="200"></canvas>
+                    </div>
+                    
+                    <div id="anim-name" class="anim-name-lbl">--</div>
+                    
+                    <div class="anim-controls">
+                        <button id="btn-anim-prev" class="btn-action btn-small-text" data-t-title="ui.tips.animPrev" title="Previous Frame">|◀</button>
+                        <button id="btn-anim-play" class="btn-action btn-small-text btn-blue-bg" data-t-title="ui.tips.animPlay" title="Play/Pause Animation">⏸</button>
+                        <button id="btn-anim-rotate-test" class="btn-action btn-small-text" data-t-title="ui.tips.animRotate" title="Rotate Test">🔄</button>
+                        <button id="btn-anim-next" class="btn-action btn-small-text" data-t-title="ui.tips.animNext" title="Next Frame">▶|</button>
+                    </div>
+                    
+                    <div class="anim-props-grid">
+                        <div class="prop-row"><label class="lbl-25" data-t="ui.lblFPS">FPS</label><input type="number" id="anim-fps" value="12"></div>
+                        <div class="prop-row"><label class="lbl-30" data-t="ui.lblZoom">Zoom</label><input type="number" id="anim-zoom" value="100"></div>
+                        <div class="prop-row" style="grid-column: span 2;"><label class="lbl-30" data-t="ui.lblDegs">Deg/s</label><input type="number" id="anim-rotate-speed" value="180"></div>
+                    </div>
+                    <div class="prop-row">
+                        <label class="lbl-35" data-t="ui.lblFrame">Frame</label><span id="anim-frame-counter" class="frame-counter">0 / 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="inspector" class="hidden">
+                <div class="inspector-header header-between">
+                    <span data-t="ui.spriteTitle">Sprite</span>
+                    <div class="header-btns">
+                        <button id="btn-fit" class="btn-action btn-blue tt-right" data-t="ui.btnFit" data-t-title="ui.tips.btnFit" title="Fit Bounding Box to Pixels">Fit</button>
+                        <button id="btn-trim" class="btn-action btn-blue tt-right" data-t="ui.btnTrim" data-t-title="ui.tips.btnTrim" title="Trim Transparent Pixels">Trim</button>
+                    </div>
+                </div>
+                <div class="inspector-body">
+                    <div class="prop-row">
+                        <label data-t="ui.propName">Name</label>
+                        <input type="text" id="prop-name">
+                    </div>
+                    <div class="prop-section" data-t="ui.propRect">Rect</div>
+                    <div class="prop-row cols-2">
+                        <div><label>X</label><input type="number" step="1" id="prop-x"></div>
+                        <div><label>Y</label><input type="number" step="1" id="prop-y"></div>
+                    </div>
+                    <div class="prop-row cols-2">
+                        <div><label>W</label><input type="number" step="1" id="prop-w"></div>
+                        <div><label>H</label><input type="number" step="1" id="prop-h"></div>
+                    </div>
+                    <div class="prop-section" data-t="ui.propBorder">Border</div>
+                    <div class="prop-row cols-2">
+                        <div><label>L</label><input type="number" step="1" id="prop-bl"></div>
+                        <div><label>B</label><input type="number" step="1" id="prop-bb"></div>
+                    </div>
+                    <div class="prop-row cols-2">
+                        <div><label>R</label><input type="number" step="1" id="prop-br"></div>
+                        <div><label>T</label><input type="number" step="1" id="prop-bt"></div>
+                    </div>
+                    <div class="prop-section header-between" style="padding-right: 2px;">
+                        <span data-t="ui.propPivot">Pivot</span>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <button id="btn-pivot-unit" class="btn-action btn-blue btn-small-pad" data-t="ui.lblNormalized" data-t-title="ui.tips.pivotUnit" title="Toggle Pivot Unit">Normalized</button>
+                            <label class="btn-action" style="display: flex; align-items: center; gap: 6px; padding: 2px 8px; font-weight: normal; cursor: pointer; user-select: none; color: #dcdcaa;">
+                                <input type="checkbox" id="prop-pivot-lock" class="check-small" style="margin: 0;"> 
+                                <span data-t="ui.propLock">Lock</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="prop-row">
+                        <label style="width: 60px;" data-t="ui.propAlignment">Alignment</label>
+                        <select id="prop-align" class="select-full" style="font-size: 11px;">
+                            <option value="0" data-t="ui.optCenter">Center</option>
+                            <option value="1" data-t="ui.optTopLeft">Top Left</option>
+                            <option value="2" data-t="ui.optTopCenter">Top Center</option>
+                            <option value="3" data-t="ui.optTopRight">Top Right</option>
+                            <option value="4" data-t="ui.optLeftCenter">Left Center</option>
+                            <option value="5" data-t="ui.optRightCenter">Right Center</option>
+                            <option value="6" data-t="ui.optBottomLeft">Bottom Left</option>
+                            <option value="7" data-t="ui.optBottomCenter">Bottom Center</option>
+                            <option value="8" data-t="ui.optBottomRight">Bottom Right</option>
+                            <option value="9" data-t="ui.optCustom">Custom</option>
+                        </select>
+                    </div>
+                    <div class="prop-row cols-2">
+                        <div><label>X</label><input type="number" step="0.1" id="prop-px"></div>
+                        <div><label>Y</label><input type="number" step="0.1" id="prop-py"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="gif-modal" class="modal-panel hidden">
+                <div class="modal-title" data-t="ui.gifTitle">GIF Unpacking</div>
+                <div class="modal-sub" id="gif-modal-sub" data-t="ui.gifSub">Found X frames</div>
+                
+                <div class="prop-row row-between" style="margin-bottom: 10px;">
+                    <label style="color:#eee" data-t="ui.gifDir">Direction:</label>
+                    <select id="gif-dir" class="select-full" style="width: 120px; flex: none;">
+                        <option value="horizontal" data-t="ui.optHorizontal">Horizontal</option>
+                        <option value="vertical" data-t="ui.optVertical">Vertical</option>
+                    </select>
+                </div>
+                
+                <div class="prop-row row-between" style="margin-bottom: 20px;">
+                    <label id="gif-limit-label" style="color:#eee" data-t="ui.gifCols">Columns:</label>
+                    <input type="number" id="gif-limit" value="1" min="1" style="width: 120px;">
+                </div>
+
+                <div class="modal-actions">
+                    <button id="btn-gif-cancel" class="btn-action btn-dark" data-t="ui.btnCancel" data-t-title="ui.tips.gifCancel" title="Cancel GIF Unpacking">Cancel</button>
+                    <button id="btn-gif-unpack" class="btn-action btn-blue btn-bold" data-t="ui.btnGifUnpack" data-t-title="ui.tips.gifUnpack" title="Unpack GIF to Sprite Sheet">Build Sheet</button>
+                </div>
+            </div>
+            <div id="error-msg"></div>
+        </div>
+    </div> 
+    
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

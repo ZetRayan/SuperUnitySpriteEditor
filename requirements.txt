@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+python-multipart
+Pillow
+pywin32
+PyQt6
+PyQt6-WebEngine
+pyinstaller
