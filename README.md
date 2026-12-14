@@ -2,8 +2,8 @@
 
 **Standalone desktop tool for editing Unity sprite `.meta` files without opening the Unity Editor.**
 
-[![Download](https://img.shields.io/badge/Download-.7z-0d1117?style=for-the-badge&logo=windows&logoColor=white)](https://zetrayan.ru/SuperUnitySpriteEditor/SuperUnitySpriteEditor.7z)
-[![Web Version](https://img.shields.io/badge/Web%20Version-online-0d1117?style=for-the-badge&logo=googlechrome&logoColor=white)](https://zetrayan.ru/SuperUnitySpriteEditor/)
+[![Download](https://img.shields.io/badge/Download-.7z-0d1117?style=for-the-badge&logo=windows&logoColor=white)](https://zetrayan.online/SuperUnitySpriteEditor/SuperUnitySpriteEditor.7z)
+[![Web Version](https://img.shields.io/badge/Web%20Version-online-0d1117?style=for-the-badge&logo=googlechrome&logoColor=white)](https://zetrayan.online/SuperUnitySpriteEditor/)
 
 Version: 1.1.0.0 · Platform: Windows · Python 3.11
 
